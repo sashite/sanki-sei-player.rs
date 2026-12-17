@@ -13,8 +13,10 @@ use std::io::Write;
 use serde::de::{self, Deserialize, Deserializer, MapAccess, SeqAccess, Visitor};
 use serde_json::{json, Map, Value};
 
-/// The identifier the engine announces (SEI §3; *SEI Rules Document — Sanki*).
-pub const RULES: &str = "sashite.sanki.kernel/1";
+/// The identifier the engine announces (SEI §3; *SEI Rules Document — Sanki*):
+/// the kernel the rules crate says it implements — `sashite.sanki.kernel/2` —,
+/// so that the engine never announces rules it does not play.
+pub const RULES: &str = sashite_sanki_engine::rules::KERNEL_ID;
 /// The only protocol version this engine speaks.
 pub const VERSION: i64 = 1;
 /// The largest integer a request may carry (I-JSON, SEI §6.3).

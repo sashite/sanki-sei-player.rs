@@ -413,7 +413,7 @@ fn count(counts: &mut BTreeMap<String, u32>, feen: String) {
     *count = count.saturating_add(1);
 }
 
-/// Whether a position ends the game under `sashite.sanki.kernel/1`: the
+/// Whether a position ends the game under `sashite.sanki.kernel/2`: the
 /// module's intrinsic statuses, or the endings that depend on history —
 /// repetition, the move limit, the move cap (*SEI Rules Document — Sanki*
 /// §Counters and terminal positions).

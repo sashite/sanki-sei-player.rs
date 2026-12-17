@@ -1,6 +1,6 @@
 [package]
 name = "sashite-sanki-sei-player"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.85"
 license = "Apache-2.0"
@@ -18,10 +18,10 @@ path = "src/main.rs"
 [dependencies]
 # The rules (legal moves, apply, terminal classification) and the canonical
 # PMN of every move (`pmn`), as *SEI Rules Document — Sanki* fixes it.
-sashite-sanki-engine = "0.12"
+sashite-sanki-engine = "0.13"
 # The brain (ADR-0015): iterative-deepening alpha-beta, anytime, pure — the
 # clock lives here, behind its `should_stop` hook.
-sashite-sanki-player = "0.6"
+sashite-sanki-player = "0.7"
 serde        = { version = "1", features = ["derive"] }
 serde_json   = "1"
 

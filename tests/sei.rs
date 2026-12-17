@@ -29,7 +29,7 @@ use sashite_sanki_engine::position::Position;
 use sashite_sanki_engine::{engine, rules};
 use serde_json::{json, Value};
 
-const RULES: &str = "sashite.sanki.kernel/1";
+const RULES: &str = "sashite.sanki.kernel/2";
 
 /// A running engine.
 struct Engine {
@@ -355,7 +355,7 @@ fn search_error_classes() {
             "/moves/0",
         ),
         (
-            search(22, &start, &["e2-e4".into(), "e8-e7".into()], timed()),
+            search(22, &start, &["e2-e4".into(), "e8-e6".into()], timed()),
             "illegal",
             "/moves/1",
         ),
@@ -363,16 +363,20 @@ fn search_error_classes() {
             search(
                 23,
                 &start,
+                // 3.Qb3xe6+ leaves the ōgi King in check: a reply that does
+                // not parry it is illegal where it stands in the line.
                 &[
-                    "e2-e4".into(),
-                    "f7-f5".into(),
-                    "d1-h5".into(),
-                    "a7-a5".into(),
+                    "c2-c3".into(),
+                    "f8-f7".into(),
+                    "d1-b3".into(),
+                    "b6-b5".into(),
+                    "b3+e6".into(),
+                    "a6-a5".into(),
                 ],
                 timed(),
             ),
             "illegal",
-            "/moves/3",
+            "/moves/5",
         ),
         (
             search(24, &start, &[], json!({"roots": ["e2-e4", "e2-e5"]})),
@@ -393,6 +397,44 @@ fn search_error_classes() {
         assert_eq!(err["code"], code, "{id}: {err}");
         assert_eq!(err["path"], path, "{id}: {err}");
         assert_eq!(err["re"], id);
+    }
+    assert!(e.close().success());
+}
+
+/// The two classes of a Move that is not one of the game's (SEI §8.4): what
+/// PMN's grammar does not read is `invalid`, and so is a drop without its
+/// Piece; a PMN form no Sanki Move takes is `illegal` (*SEI Rules Document —
+/// Sanki* §Moves, *Never written*).
+#[test]
+fn a_move_pmn_does_not_read_is_invalid_and_a_form_sanki_never_writes_is_illegal() {
+    let mut e = Engine::launch();
+    e.open();
+    let start = initial(Variant::Chess, Variant::Ogi);
+    let cases = [
+        ("...", "illegal"),
+        ("+e2", "illegal"),
+        ("+e7/f", "illegal"),
+        ("e1=G", "illegal"),
+        ("e2=+P", "illegal"),
+        ("F.e4", "illegal"),
+        ("P*e4=Q", "illegal"),
+        ("e1=", "invalid"),
+        ("e2-e4/p", "invalid"),
+        ("+e2=Q", "invalid"),
+        ("F.e4=", "invalid"),
+        ("P*e4/p", "invalid"),
+        (".e4", "invalid"),
+        ("e2e4", "invalid"),
+    ];
+    for (id, (pmn, code)) in (30..).zip(cases) {
+        let (err, before) = e.ask(&search(id, &start, &[pmn.into()], timed()));
+        assert!(
+            before.is_empty(),
+            "{pmn}: no event before an attached error"
+        );
+        assert_eq!(err["ev"], "error", "{pmn}");
+        assert_eq!(err["code"], code, "{pmn}: {err}");
+        assert_eq!(err["path"], "/moves/0", "{pmn}: {err}");
     }
     assert!(e.close().success());
 }

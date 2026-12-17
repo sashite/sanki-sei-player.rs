@@ -4,6 +4,30 @@ All notable changes to this crate are documented in this file. The format is
 based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this
 crate adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] — 2026-12-17
+
+The rules of `sashite.sanki.kernel/2`: `sashite-sanki-engine` 0.13 and
+`sashite-sanki-player` 0.7. The protocol, the clock and the thread are
+unchanged.
+
+### Changed
+
+- **The engine plays `sashite.sanki.kernel/2`**, and announces it: `RULES`
+  is the rules crate's own `KERNEL_ID`, so that the engine never announces
+  rules it does not play. A host naming `sashite.sanki.kernel/1` is answered
+  `unsupported`.
+- **`sashite-sanki-player` 0.6 → 0.7**: one value table keyed by what a piece
+  is. Its values are **provisional** — the conventional ones — and so is the
+  strength of this engine.
+- The README's session and its error table follow `kernel/2` (the initial
+  position, the two classes of a move that is not one of the game's).
+
+### Added
+
+- A test of the two classes of a move that is not one of the game's (SEI
+  §8.4): what PMN's grammar does not read is `invalid`, a PMN form no Sanki
+  move takes is `illegal` — the test `sanki-sei-random-engine` 0.2.0 has.
+
 ## [0.1.0] — 2026-09-28
 
 The sparring partner: the reference search of `sashite-sanki-player` as an

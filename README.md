@@ -39,14 +39,14 @@ Then type, one request per line (the engine answers one event per line):
 ```
 {"id":1,"op":"hello","versions":[1]}
 {"id":2,"op":"configure","options":{"depth":4,"seed":7}}
-{"id":3,"op":"search","rules":"sashite.sanki.kernel/1","position":"-rnbik^bn-r/+f+f+f+f+f+f+f+f/8/8/8/8/+P+P+P+P+P+P+P+P/-RNBQK^BN-R / W/j","moves":["e2-e4"],"clock":{"own":{"deadline":5000,"remaining":60000},"overhead":300}}
+{"id":3,"op":"search","rules":"sashite.sanki.kernel/2","position":"lns+gk^snl/1r4b1/ffffffff/8/8/8/+P+P+P+P+P+P+P+P/-RNBQK^BN-R / W/j","moves":["e2-e4"],"clock":{"own":{"deadline":5000,"remaining":60000},"overhead":300}}
 ```
 
 ```
-{"engine":{"name":"sanki-sei-player",…},"ev":"done","re":1,"rules":{"sashite.sanki.kernel/1":{}},"version":1,…}
+{"engine":{"name":"sanki-sei-player",…},"ev":"done","re":1,"rules":{"sashite.sanki.kernel/2":{}},"version":1,…}
 {"ev":"done","re":2}
-{"depth":1,"elapsed":2,"ev":"info","nodes":45,"re":3,"variations":[{"pv":["c7-c5"],"score":{"cp":-156,"wdl":[190,344,466]}}]}
-{"best":"e7-e5","depth":4,"elapsed":842,"ev":"done","nodes":18144,"re":3,"variations":[{"pv":["e7-e5","d1-f3","g8-f6","d2-d4"],"score":{"cp":35,"wdl":[332,397,271]}}]}
+{"depth":1,"elapsed":2,"ev":"info","nodes":57,"re":3,"variations":[{"pv":["e8-f7"],"score":{"cp":-12,"wdl":[290,399,311]}}]}
+{"best":"e6-e5","depth":4,"elapsed":480,"ev":"done","nodes":9144,"re":3,"variations":[{"pv":["e6-e5","d1-e2","e5+e4/f","e2+e4"],"score":{"cp":98,"wdl":[397,377,226]}}]}
 ```
 
 Close the input (Ctrl-D) and the engine exits with code 0.
@@ -119,9 +119,9 @@ do) gets thresholds that mean what they say.
 | The host sent | The engine answers |
 |---|---|
 | a bad envelope: an `id` that does not increase, a duplicate key, a fraction, a request before `hello`, a second `hello` | `{"ev":"error","code":"invalid"}` without `re`, then exit code 1 |
-| an unknown field, a value out of domain, a drop without its piece (`*e4`) | `invalid`, with the field's JSON Pointer |
-| rules other than `sashite.sanki.kernel/1`, a style outside Sanki | `unsupported` |
-| an illegal move, a move spelled in a non-canonical way (`e1-g1` for a castling), a move after the end of the game | `illegal`, with the pointer of the move |
+| an unknown field, a value out of domain, a move PMN does not read (`e2e4`, `a1-a4/R`), a drop without its piece (`*e4`) | `invalid`, with the field's JSON Pointer |
+| rules other than `sashite.sanki.kernel/2`, a style outside Sanki | `unsupported` |
+| an illegal move, a move spelled in a non-canonical way (`e1-g1` for a castling), a PMN form no Sanki move takes (`...`, `e1=G`), a move after the end of the game | `illegal`, with the pointer of the move |
 | a non-canonical FEEN, a board that is not 8×8 | `illegal`, with `/position` |
 
 When a request has several defects, one is reported, in SEI's order:

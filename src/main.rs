@@ -1,6 +1,6 @@
 //! `sanki-sei-player` — an engine for the Sashité Engine Interface (SEI
 //! 1.0.0, <https://sashite.dev/specs/sei/1.0.0/>) that plays Sanki
-//! (`sashite.sanki.kernel/1`) with the reference search of
+//! (`sashite.sanki.kernel/2`) with the reference search of
 //! `sashite-sanki-player`, under SEI's clock.
 //!
 //! The transport, the envelope, `hello`, `ping`, `configure`, `cancel`, the
